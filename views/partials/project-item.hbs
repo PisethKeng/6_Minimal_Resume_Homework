@@ -1,0 +1,22 @@
+<div class="item">
+  <div class="row">
+    <strong>{{item.name}}</strong>
+
+    {{!-- custom eq helper demo --}}
+    {{#if (eq item.link "")}}
+      <span class="muted">No link</span>
+    {{else}}
+      {{#if item.link}}
+        <P>React for Kids</P>
+      {{/if}}
+    {{/if}}
+  </div>
+
+  {{#if item.description}}
+    <div class="muted">{{item.description}}</div>
+  {{/if}}
+
+  {{#if item.tech}}
+    <div class="muted">Tech: {{join item.tech " • "}}</div>
+  {{/if}}
+</div>

@@ -1,0 +1,17 @@
+<header class="header">
+  <div>
+    <h1>{{basics.name}}</h1>
+    <div class="muted">{{basics.label}}</div>
+  </div>
+
+  <div class="contact">
+    {{#if basics.email}}<div>{{basics.email}}</div>{{/if}}
+    {{#if basics.phone}}<div>{{basics.phone}}</div>{{/if}}
+    {{#if basics.location}}<div>{{basics.location}}</div>{{/if}}
+
+    {{#if basics.website}}
+      <div><a href="{{basics.website}}" target="_blank" rel="noreferrer">Website</a></div>
+    {{/if}}
+  </div>
+</header>
+<hr/>

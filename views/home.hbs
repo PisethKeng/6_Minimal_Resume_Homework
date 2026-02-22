@@ -1,0 +1,58 @@
+{{> header basics=resume.basics }}
+
+{{#> section title="Summary"}}
+  <p class="muted">{{resume.basics.summary}}</p>
+{{/section}}
+
+{{#> section title="Skills"}}
+  {{#if resume.skills}}
+    <div class="grid">
+      {{#each resume.skills}}
+        <div class="card">
+          <div class="row">
+            <strong>{{name}}</strong>
+            <span class="tag">{{level}}</span>
+          </div>
+
+          {{#if keywords}}
+            <div class="muted">Tools: {{join keywords " • "}}</div>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <p class="muted">No skills added yet.</p>
+  {{/if}}
+{{/section}}
+
+{{#> section title="Experience"}}
+  {{#unless resume.experience}}
+    <p class="muted">No experience yet.</p>
+  {{/unless}}
+
+  {{#each resume.experience}}
+    {{> experience-item item=this}}
+  {{/each}}
+{{/section}}
+
+{{#if showProjects}}
+  {{#> section title="Projects"}}
+    {{#unless resume.projects}}
+      <p class="muted">No projects yet.</p>
+    {{/unless}}
+
+    {{#each resume.projects}}
+      {{> project-item item=this}}
+    {{/each}}
+  {{/section}}
+{{/if}}
+
+{{#> section title="Education"}}
+  {{#unless resume.education}}
+    <p class="muted">No education added yet.</p>
+  {{/unless}}
+
+  {{#each resume.education}}
+    {{> education-item item=this}}
+  {{/each}}
+{{/section}}

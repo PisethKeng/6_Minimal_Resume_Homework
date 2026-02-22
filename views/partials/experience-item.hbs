@@ -1,0 +1,15 @@
+<div class="item">
+  <div class="row">
+    <strong>{{item.position}}</strong>
+    <span class="muted">{{dateRange item.startDate item.endDate}}</span>
+  </div>
+  <div class="muted">{{item.company}}</div>
+
+  {{#if item.highlights}}
+    <ul>
+      {{#each item.highlights}}
+        <li>{{this}}</li>
+      {{/each}}
+    </ul>
+  {{/if}}
+</div>
